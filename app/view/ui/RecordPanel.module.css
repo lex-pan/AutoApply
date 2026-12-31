@@ -1,0 +1,26 @@
+.record {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  padding: calc(var(--pad) + 12px);
+  margin-top: calc(var(--gap) + 4px);
+}
+
+.recordHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: calc(var(--gap) + 4px);
+}
+
+.recordTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.recordHead > :last-child {
+  margin-left: auto;
+}

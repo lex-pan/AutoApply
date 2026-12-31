@@ -1,0 +1,14 @@
+services:
+  dev:
+    build: .
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+    environment:
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY}
+    stdin_open: true
+    tty: true
+
+volumes:
+  node_modules:

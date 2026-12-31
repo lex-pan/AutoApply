@@ -1,0 +1,8 @@
+.dev/
+.wxt/
+node_modules/
+.output/
+coverage/
+.env*
+!.env.example
+*.log

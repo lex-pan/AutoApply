@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Docker is the sandbox. Only block pulling in undeclared packages.
+  "policies": [
+    { "action": "tool.use", "resource": "shell:npm install ?*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:npm i ?*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:npx *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:npm exec *", "effect": "deny" }
+  ]
+}

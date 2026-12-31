@@ -1,0 +1,32 @@
+{
+  "name": "autoapply",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "eslint app",
+    "format": "prettier --write app wxt.config.ts eslint.config.mjs tsconfig.json package.json .prettierrc.json",
+    "format:check": "prettier --check app wxt.config.ts eslint.config.mjs tsconfig.json package.json .prettierrc.json"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "wxt": "^0.21.5"
+  }
+}

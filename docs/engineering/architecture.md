@@ -50,7 +50,7 @@ Coordinates the flow and decides what goes into each field: gathers structured j
 
 - **Job View** — the employer's job posting and application form. The user selects a posting here; the Input extractor reads it, the Field filler writes to it, and it returns field fill responses, view errors, and submission receipts.
   - **Journey / stories:** Steps 1, 3, 4, 5, 8 (external; no stories yet)
-- **Application View** — AutoApply's review surface. The Orchestrator sends application status and everything that needs review or flagging; the user reviews, corrects, and approves, and those corrections and approvals go back to the Orchestrator.
+- **Application View** — AutoApply's review surface. The Orchestrator sends application status and everything that needs review or flagging; the user reviews, corrects, and approves, and those corrections and approvals go back to the Orchestrator. UI and styling guidelines live in [components/view.md](components/view.md).
   - **Journey / stories:** Steps 2, 3, 5, 6, 7, 8; G1-004, G1-007 (surfaces all stories for review and approval)
 
 ## Journey → components
@@ -110,9 +110,25 @@ Chosen baseline, recorded in [research/form-factor.md](research/form-factor.md):
 - **Encryption (on by default):** a limited additional safeguard — AES-GCM 256 via WebCrypto with a non-extractable `CryptoKey` persisted in our extension's IndexedDB, a fresh IV per record, as the encryption layer inside the Information store module. Primary protection is extension origin isolation; encryption reduces ordinary application-level exposure and prevents straightforward key export, but does not protect against OS or browser-profile access. Full threat model in [research/encryption.md](research/encryption.md).
 - **AI & errors:** direct LLM API with a user-supplied local key behind `IAIAssistant`; centralized, redacted, opt-in error reporting behind `IErrorReporter` via a free-tier tracker (Sentry free tier), with a local fallback.
 
+### Code layout
+
+All source lives under a single `app/` root (`srcDir: 'app'` in `wxt.config.ts`, so `@/` resolves there). `entrypoints/` holds only thin browser-context bootstraps discovered by WXT (`popup.html`, `popup/main.tsx`, `app.html`, `app/main.tsx`, and later `background.ts` and `content.ts`); they mount or wire the layers below. Each layer keeps its own `interface/` beside its implementation, and other layers depend only on those interfaces — never on another layer's internals.
+
+| Directory | Responsibility |
+| --- | --- |
+| `app/entrypoints/` | WXT-discovered browser contexts; thin composition/wiring only |
+| `app/view/` | `Application View`: `interface/` (`IApplicationView`), React UI, state mapping |
+| `app/page-manipulation/` | `Job View` I/O: `interface/` (`IInputExtractor`, `IFieldFiller`), DOM adapter, parsing/filling rules, static fixtures |
+| `app/core/` | `Orchestrator`: `interface/` (`IOrchestrator` inbound port + outbound port contracts), state machine, resolution/approval rules; browser-agnostic |
+| `app/data-access/` | `Information store`: `interface/` (`IInformationStore`), Zod schema/group config, encryption layer, Dexie/IndexedDB tables |
+| `app/shared/` | `Result<T,E>`, redacted `Logger`, shared wire types |
+| `app/public/` | Static assets (extension icons) |
+
+Folders and files are created as code lands — no empty scaffold ahead of time. Entrypoint-specific UI may live beside its HTML under `entrypoints/<name>/`, while shared UI lives in `view/ui/`. Because WXT auto-discovers files directly in `entrypoints/`, helper modules stay inside named subfolders and avoid `index.*` filenames outside real entrypoints.
+
 ### Tooling & CI
 
-- **Lint / format:** ESLint flat config with `typescript-eslint` (type-checked rules) and `eslint-plugin-react-hooks`; Prettier for formatting. Simple npm scripts (`typecheck`, `lint`, `format`, `test`, `build`); no pre-commit hooks.
+- **Lint / format:** ESLint flat config with `typescript-eslint` and `eslint-plugin-react-hooks`; Prettier for formatting. Lint and format scripts target `app/` plus root config files. Type checking is done by `npm run typecheck` (`tsc --noEmit` with WXT's generated strict config); ESLint intentionally uses non-type-checked rules because the TypeScript project service is impractically slow over Docker's Windows bind mount. Simple npm scripts (`typecheck`, `lint`, `format`, `format:check`, `test`, `build`); no pre-commit hooks.
 - **Logging:** a tiny `console`-based `Logger` with context prefixes (`[Orchestrator]`, `[FieldFiller]`, `[ContentScript]`) — each extension context has its own DevTools console. Strict redaction: never log profile values, answers, filenames, API keys, ciphertext, or key handles; only sanitized field labels, run state, adapter names, and error types. Local debug logging stays separate from `IErrorReporter` (opt-in, redacted `beforeSend`, source maps uploaded).
 - **Testing:** Vitest for core and adapters (`fake-indexeddb`, `FixtureJobViewAdapter`, `FakeAIAssistant`), `@testing-library/react` for extension-tab UI, Playwright for Chromium extension E2E.
 - **CI:** `.github/workflows/ci.yml` on push/PR runs `npm ci` → `typecheck`, `lint`, `test` (Vitest `--run`) → `build` (WXT). Early CI stays browser-free; a Playwright E2E job is added once the extension skeleton exists. This also keeps the core verifiable without a live employer site.
@@ -123,3 +139,4 @@ Research notes live in [research/](research/) and are kept when they explain why
 
 - **Form factor & technology:** [research/form-factor.md](research/form-factor.md) *(decided)* — WebExtensions (MV3), local-first, TypeScript stack; determines the adapters behind `IInputExtractor` and `IFieldFiller`.
 - **Local data encryption:** [research/encryption.md](research/encryption.md) *(decided)* — on by default, AES-GCM with a non-extractable WebCrypto key in IndexedDB as a limited additional safeguard, with an explicit threat model and rejected alternatives.
+- **View & styling:** [components/view.md](components/view.md) *(decided)* — plain CSS + CSS Modules + design tokens, desktop-first responsive layout via fluid layout and media queries.

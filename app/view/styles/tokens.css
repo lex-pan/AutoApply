@@ -1,0 +1,203 @@
+/* Design tokens — 5 selectable themes + selectable heading fonts.
+   Default: Clean neutral + Plus Jakarta Sans.
+   Original baseline stacks kept in docs/engineering/components/view.md for reverting. */
+
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/plus-jakarta-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/figtree.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/fonts/fraunces.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/newsreader.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/space-grotesk.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/ibm-plex-sans.woff2') format('woff2'); }
+
+:root,
+body[data-theme='neutral'] {
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-meta: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #4b5563;
+  --sidebar-active-bg: #eff4ff;
+  --sidebar-active-text: #1d4ed8;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e2e5ea;
+  --border-strong: #cbd2dc;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff4ff;
+  --accent-text: #1d4ed8;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warning: #92400e;
+  --warning-soft: #fffbeb;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --pad: 20px;
+  --gap: 14px;
+  --sidebar-w: 240px;
+  --content-max: 1100px;
+  --field-height: 38px;
+  --input-bg: #ffffff;
+}
+
+body[data-theme='editorial'] {
+  --bg: #f6f2eb;
+  --surface: #fffdf9;
+  --surface-2: #f9f4ec;
+  --sidebar-bg: #f2ebe0;
+  --sidebar-text: #5c5045;
+  --sidebar-active-bg: #fffdf9;
+  --sidebar-active-text: #9a4a30;
+  --text: #2c241d;
+  --muted: #7a6d60;
+  --border: #e3d9ca;
+  --border-strong: #cdbfa9;
+  --accent: #a8563b;
+  --accent-hover: #8c442d;
+  --accent-soft: #f7eae2;
+  --accent-text: #8c442d;
+  --danger: #a83232;
+  --danger-soft: #fbeaea;
+  --warning: #8c5b12;
+  --warning-soft: #fbf3e3;
+  --ok: #3f6b45;
+  --ok-soft: #edf4ec;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shadow: 0 2px 10px rgba(70, 52, 34, 0.06);
+  --pad: 28px;
+  --gap: 20px;
+  --sidebar-w: 260px;
+  --content-max: 1060px;
+  --field-height: 42px;
+  --input-bg: #fffefb;
+}
+
+body[data-theme='friendly'] {
+  --bg: #f3f2fb;
+  --surface: #ffffff;
+  --surface-2: #f7f6fe;
+  --sidebar-bg: #ebe9fb;
+  --sidebar-text: #55527a;
+  --sidebar-active-bg: #ffffff;
+  --sidebar-active-text: #5046c8;
+  --text: #26243d;
+  --muted: #747294;
+  --border: #e4e1f6;
+  --border-strong: #cfcae9;
+  --accent: #635bff;
+  --accent-hover: #4f46e5;
+  --accent-soft: #efedff;
+  --accent-text: #4f46e5;
+  --danger: #c02660;
+  --danger-soft: #fff0f6;
+  --warning: #9a5b00;
+  --warning-soft: #fff7e6;
+  --ok: #0d8a6a;
+  --ok-soft: #e9faf4;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 6px 24px rgba(79, 70, 229, 0.08);
+  --pad: 28px;
+  --gap: 20px;
+  --sidebar-w: 260px;
+  --content-max: 1080px;
+  --field-height: 44px;
+  --input-bg: #fcfcff;
+}
+
+body[data-theme='dashboard'] {
+  --bg: #edf0f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7fa;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #cbd5e1;
+  --sidebar-active-bg: #334155;
+  --sidebar-active-text: #5eead4;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #d6dde7;
+  --border-strong: #b9c4d2;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #e6f6f4;
+  --accent-text: #0f766e;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warning: #a16207;
+  --warning-soft: #fefce8;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --radius: 3px;
+  --radius-sm: 2px;
+  --shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+  --pad: 14px;
+  --gap: 10px;
+  --sidebar-w: 210px;
+  --content-max: 1240px;
+  --field-height: 32px;
+  --input-bg: #ffffff;
+}
+
+body[data-theme='dark'] {
+  --bg: #0e1116;
+  --surface: #171b22;
+  --surface-2: #1e232c;
+  --sidebar-bg: #13171d;
+  --sidebar-text: #9aa5b8;
+  --sidebar-active-bg: #22302c;
+  --sidebar-active-text: #6ee7b7;
+  --text: #e6eaf1;
+  --muted: #94a0b4;
+  --border: #2b323d;
+  --border-strong: #3b4452;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: #122d26;
+  --accent-text: #6ee7b7;
+  --danger: #f87171;
+  --danger-soft: #3a1d20;
+  --warning: #fbbf24;
+  --warning-soft: #362c17;
+  --ok: #34d399;
+  --ok-soft: #122d26;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --pad: 24px;
+  --gap: 16px;
+  --sidebar-w: 240px;
+  --content-max: 1100px;
+  --field-height: 40px;
+  --input-bg: #12161c;
+}
+
+/* Heading font overrides — baseline stacks kept for reverting */
+body[data-heading-font='baseline'] { --font-heading: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+body[data-heading-font='editorial-baseline'] { --font-heading: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+body[data-heading-font='plus-jakarta'] { --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif; }
+body[data-heading-font='inter'] { --font-heading: 'Inter', system-ui, sans-serif; }
+body[data-heading-font='figtree'] { --font-heading: 'Figtree', system-ui, sans-serif; }
+body[data-heading-font='fraunces'] { --font-heading: 'Fraunces', Georgia, serif; }
+body[data-heading-font='newsreader'] { --font-heading: 'Newsreader', Georgia, serif; }
+body[data-heading-font='space-grotesk'] { --font-heading: 'Space Grotesk', system-ui, sans-serif; }
+body[data-heading-font='ibm-plex'] { --font-heading: 'IBM Plex Sans', system-ui, sans-serif; }
+
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-w: 210px;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --sidebar-w: 190px;
+  }
+}

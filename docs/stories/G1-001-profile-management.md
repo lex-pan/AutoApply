@@ -13,7 +13,7 @@ As a job seeker, I want to enter my personal, professional, and preference infor
 1. The user clicks the extension toolbar icon, which shows a **small launcher popup** with a "Set up profile" button (later: "Open AutoApply"). Clicking it opens AutoApply as a **separate full-screen extension tab** (`app.html`) — the popup is only a launcher, never the app UI. (Opening the tab on first install is optional.)
 2. On a fresh install the IndexedDB is empty: the user sees a guided setup screen with no error about a missing key.
 3. The user fills the profile groups in any order, skipping sections to return later. Each section has an explicit **Save**, an "Unsaved changes" indicator, and per-field clear.
-4. In the Documents section the user clicks **Add**, selects a document type, names the item, and uploads a file (or edits the base cover letter as text). **Delete** removes the stored record; resume versions can be marked as default.
+4. In the Documents section the user clicks **Add**, selects a document type, names the item, and uploads a PDF file. **Delete** removes the stored record; resume versions can be marked as default.
 5. Everything is encrypted on device by default — no passphrase, no prompt, no account.
 6. In later stories (`G1-004`+), the user picks which assets to use for a specific run; the Orchestrator reads this profile as its source of truth and never writes run-derived values back into it.
 
@@ -24,7 +24,7 @@ As a job seeker, I want to enter my personal, professional, and preference infor
 One Zod `UserProfile` schema is the single definition shared by the UI, the store, and the Orchestrator. UI form configuration derives from it, so adding a field later is one schema + config change plus a small migration — not three edits.
 
 - **Canonical keys + aliases:** stable keys (e.g. `name.first`, `address.postalCode`, `work[].startDate`, `authorization.requiresSponsorshipInFuture`) with label aliases for deterministic matching ("Zip", "Postal code"; "Position", "Role", "Job title"). Most new ATS labels turn out to be aliases of existing fields, not new fields.
-- **Typed values & explicit unset:** `string`, `enum`, structured date `{ day, month, year }`, or arrays of typed records. `undefined` means *not answered* and is distinct from `"No"` — the Orchestrator must never answer "No" to a question the user left blank.
+- **Typed values & explicit unset:** `string`, `enum`, structured date `{ day, month, year }`, or arrays of typed records. `undefined` means _not answered_ and is distinct from `"No"` — the Orchestrator must never answer "No" to a question the user left blank.
 - **Provenance-ready:** every entry or repeated record has a stable `key` / record `id`, `source: 'user'`, and `updatedAt`, so `ProposedValue.source` in `G1-003` / `G1-005` can point to an exact stored entry.
 - **Sensitivity metadata:** each field carries `sensitivity: 'ordinary' | 'sensitive'`, enabling the no-auto-fill guard in the Orchestrator and AI rules later.
 - **Plain data, not domain classes:** profile values are plain objects so they survive JSON messaging and IndexedDB structured clone. Classes are used only for behavior (e.g. `DexieInformationStore implements IInformationStore`).
@@ -32,32 +32,32 @@ One Zod `UserProfile` schema is the single definition shared by the UI, the stor
 
 ### 2. Profile groups and fields
 
-| Group | Fields |
-| --- | --- |
-| **Personal & contact** | First name, preferred name, middle name, last name; email, phone; address line 1, address line 2, city, state/province, postal code, country; LinkedIn, GitHub, personal site |
-| **Work experience** *(repeated)* | Company, title *(aliases: position, role, job title)*, employment type, location, start `{ day, month, year }`, end `{ day, month, year }` + "I currently work here", description/highlights |
-| **Authorization** | See sub-model below; all fields user-selected, never inferred |
-| **Education** *(repeated)* | Institution, degree, field of study, start `{ day, month, year }`, end `{ day, month, year }` + "I currently study here", GPA, honors |
-| **Skills** | User-entered typed list (AI parsing from pasted text/resume is deferred) |
-| **Languages** *(repeated)* | Language, proficiency level |
-| **Projects** *(repeated)* | Name, role, dates, description, links / work samples / portfolio URLs |
-| **Certifications & licenses** *(repeated)* | Name, issuer, issue date, expiry date, credential ID |
-| **Preferences** | Desired salary range + currency, preferred locations, remote/hybrid/onsite, willing to relocate, notice period, earliest start date, desired job types/titles, travel % |
-| **Sensitive / voluntary** | Race/ethnicity, minority status, gender, sex, pronouns, disability, veteran status, sexual orientation, date of birth, relations to anyone at the employer, non-compete / non-solicit / confidentiality obligations, criminal history, affirmative-action voluntary self-ID |
-| **Documents** | See section 4 below |
+| Group                                      | Fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Personal Info**                          | First name, preferred name, middle name, last name; email, phone; address line 1, address line 2, city, state/province, postal code, country; LinkedIn, GitHub, personal site                                                                                                                                                                                                                                                                                                                                                       |
+| **Work experience** _(repeated)_           | Company, title _(aliases: position, role, job title)_, location, start `{ day, month, year }`, end `{ day, month, year }` + "I currently work here", description/highlights                                                                                                                                                                                                                                                                                                                                                         |
+| **Authorization**                          | See sub-model below; all fields user-selected, never inferred                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Education** _(repeated)_                 | Institution, degree, field of study, start `{ day, month, year }`, end `{ day, month, year }` + "I currently study here", GPA                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Skills**                                 | Single comma-separated text field (AI parsing from pasted text/resume is deferred)                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Languages** _(repeated)_                 | Language, proficiency level                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Projects** _(repeated)_                  | Name, description, links / work samples / portfolio URLs                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Certifications & licenses** _(repeated)_ | Name, issuer, issue date, expiry date, credential ID                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Preferences**                            | Desired salary range + currency, preferred locations, remote/hybrid/onsite _(multi-select)_, willing to relocate, notice period, earliest start date, desired job types/titles, travel %                                                                                                                                                                                                                                                                                                                                            |
+| **Sensitive / voluntary**                  | Race/ethnicity, minority status, gender, sex, pronouns, disability, veteran status, sexual orientation, date of birth; relations/ties _(repeated)_: relation type (parent, sibling, cousin, spouse/partner, friend, government/public official, employer personnel, other), name, organization, capacity/role; non-compete / non-solicit / confidentiality obligations _(repeated)_; criminal history (convicted of a criminal offence for which a pardon has not been granted, plus details); affirmative-action voluntary self-ID |
+| **Documents**                              | See section 4 below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 Explicitly **excluded**: marital status, dependents, credentials/passwords, payment data, government IDs.
 
-**Authorization sub-model** — covers the three distinct phrasings employers use without inventing a relationship between them:
+**Authorization sub-model** — covers the distinct phrasings employers use without inventing a relationship between them:
 
-- Country of citizenship, country of residence
-- Status in that country: `citizen | permanent_resident | temporary_resident | other | prefer_not_to_say | unset`
-- Legally authorized to work without sponsorship: `yes | no | unset`
-- Requires sponsorship now: `yes | no | unset`
-- Requires sponsorship in the future: `yes | no | unset`
-- Conditional follow-ups (shown only when relevant): visa type, authorizing country, authorization expiration date, whether a visa transfer is needed
+- Country of residence (single field for the group)
+- Repeated authorization entries (added like documents, each with its own delete):
+  - Country
+  - Status in that country: `citizen | permanent_resident | temporary_resident | other | prefer_not_to_say | unset`
+  - When status is not citizen or permanent resident (not immediately authorized), show three per-entry questions: legally authorized to work without sponsorship, requires sponsorship now, requires sponsorship in the future: `yes | no | unset`
+- Security clearances _(repeated)_: country, active level `none | public_trust | confidential | secret | top_secret | other | unset`
 
-A permanent resident can be authorized without sponsorship; a citizen of one country can be authorized in another. The Orchestrator may only select a stored value or flag the gap for review — never derive citizenship or authorization from another field.
+A permanent resident can be authorized without sponsorship; a citizen of one country can be authorized in another. Showing or hiding the sponsorship questions never sets a value. The Orchestrator may only select a stored value or flag the gap for review — never derive citizenship or authorization from another field.
 
 **Sensitive / voluntary group rules:** default unset; never auto-filled without explicit per-field user opt-in; never inferred by AI; never included in logs or `IErrorReporter` payloads. Affirmative-action self-ID is the US EEO voluntary disclosure of race/ethnicity, gender, disability, and veteran status for federal-contractor compliance reporting — legally optional and separate from hiring decisions.
 
@@ -66,11 +66,11 @@ A permanent resident can be authorized without sponsorship; a citizen of one cou
 - Toolbar icon opens a minimal launcher popup with a "Set up profile" button; clicking it opens the full-screen `app.html` tab and closes the popup. The MV3 service worker only routes messages; it does not host the app.
 - **G1-001 renders the Profile screen only**, with internal section navigation (tabs or accordion) across the groups above. No left sidebar yet — the root is a thin shell designed to later host the **Profile / Settings / Applications** left nav without rewriting the Profile screen.
 - No run/review UI in this story.
-- Section-level Save with validation feedback and clear "Saved" / "Unsaved changes" state; add/edit/delete for repeated records (work, education, languages, projects, certifications).
+- The Profile screen is a single scrolling page with one sticky **Save** action at the bottom; validation feedback and clear "Saved" / "Unsaved changes" state. Each section/card has **Clear section**; repeated records sit in their own panels with an attached **Delete record** and an **+ Add** button. Dates use a single `DD/MM/YYYY` input.
 
 ### 4. Documents (input assets)
 
-Explicit **Add** and **Delete** buttons with a document-type selector and file upload. Types: `resume` (with a default marker), `base_cover_letter` (editable text, not a file), `transcript`, `certificate_license`, `portfolio`, `writing_sample`, `visa_work_auth`, `recommendation_letter`, `degree_verification`, `other`.
+Explicit **Add** and **Delete** buttons with a document-type selector and file upload. Types: `resume` (with a default marker), `base_cover_letter`, `transcript`, `certificate_license`, `portfolio`, `writing_sample`, `visa_work_auth`, `recommendation_letter`, `degree_verification`, `other`.
 
 v1 scopes uploaded files to PDF with a size cap (10 MB); invalid type or oversized files are rejected with a clear sanitized message. Document bytes are encrypted before storage and loaded lazily.
 
@@ -117,7 +117,7 @@ Define `IInformationStore` (snapshot, section save, document CRUD/bytes, secrets
 - [ ] Education and work dates store structured `{ day, month, year }` plus a "currently here" flag; "unset" is distinct from `"No"` and no unset boolean is defaulted to false.
 - [ ] Authorization selects a country and status plus the three sponsorship/authorization questions, with conditional visa follow-ups; no field is inferred from another.
 - [ ] Sensitive / voluntary fields default to unset, carry sensitivity metadata, and are excluded from logs and error reports.
-- [ ] Documents section supports Add (type selector + PDF upload, 10 MB cap) and Delete; base cover letter is editable text; resume versions can be marked default; invalid files are rejected with a sanitized error.
+- [ ] Documents section supports Add (type selector + PDF upload, 10 MB cap) and Delete; base cover letter is uploaded as a PDF; resume versions can be marked default; invalid files are rejected with a sanitized error.
 - [ ] All user info is encrypted in IndexedDB — profile values and key names, document bytes and names/types/metadata, settings, and the LLM API key; reading raw IndexedDB shows no plaintext user info (only opaque ids, IVs, timestamps, `schemaVersion`, and the non-extractable `CryptoKey` object); each write uses a fresh 12-byte IV and record-bound AAD.
 - [ ] `getProfileSnapshot()` returns a typed `UserProfile` ready for Orchestrator consumption; `getDocumentBytes(id)` decrypts bytes on demand; no run-derived values are persisted by the store.
 - [ ] Section saves are atomic; failed validation or encryption leaves the previous stored values intact and reports a typed error.

@@ -1,0 +1,58 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.control {
+  height: var(--field-height);
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  width: 100%;
+}
+
+.textarea {
+  height: auto;
+  min-height: 78px;
+  padding: 8px 10px;
+  resize: none;
+  field-sizing: content;
+  overflow: hidden;
+}
+
+.help {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.error {
+  font-size: 11px;
+  color: var(--danger);
+}
+
+.invalid .control {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+:global(body[data-theme='dashboard']) .label {
+  font-family: var(--font-meta);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
