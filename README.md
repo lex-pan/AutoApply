@@ -2,7 +2,7 @@
 
 An application that fills in the user's information on job applications, so applying takes less repetitive typing.
 
-**Status:** Design finalized; implementation starting with `G1-001` (profile management). Local unpacked development only — no official release.
+**Status:** Implementation in progress with `G1-001` (profile management). Local unpacked development only — no official release.
 
 ## First-time setup (Docker sandbox)
 
@@ -36,6 +36,7 @@ opencode --server http://127.0.0.1:4096
 ```
 
 Notes:
+
 - `opencode.jsonc` hard-denies installing undeclared packages (`npm install <pkg>`, `npx`, `npm exec`); `npm ci`, bare `npm install`, and `npm run *` work.
 - Only AutoApply is mounted. Anything written outside it disappears when the container is removed, so local logs and fixtures meant for the agent belong inside this directory (e.g. gitignored `.dev/`).
 - `node_modules` lives in a Docker named volume (on the container's Linux filesystem, avoiding slow Windows bind-mount I/O). On the first run with this volume, run `npm ci` once in `/workspace` to populate it; `run --rm` keeps the volume, while `docker compose down -v` deletes it.
@@ -53,6 +54,7 @@ If you'd rather work directly on your machine, Docker is optional:
    ```
 
    Use `npm install` instead of `npm ci` after changing `package.json`, so `package-lock.json` stays in sync for both Docker and local setups.
+
 3. Load the unpacked extension in Microsoft Edge (or Chromium): open `edge://extensions` (or `chrome://extensions`), enable **Developer mode**, click **Load unpacked**, and select `.output/edge-mv3` by default (or `.output/chrome-mv3` when built with `-b chrome`). WXT rebuilds on save; click **Reload** on the extensions page to pick up changes.
 
 Other scripts: `npm run build` produces a production MV3 build in `.output/edge-mv3` (Edge is the default target; pass `-b chrome` or `-b firefox` for another browser), `npm run typecheck` runs `wxt prepare && tsc --noEmit`, and `npm run lint` / `npm run format` cover the `app/` source directory and root config files. If you also want the OpenCode agent locally, install `@opencode/cli` separately with `npm install -g @opencode/cli@2.7.0`; the `opencode.jsonc` package policy applies to the agent, not to npm commands you run yourself. `node_modules/`, `.wxt/`, and `.output/` are gitignored.
@@ -63,6 +65,7 @@ Other scripts: `npm run build` produces a production MV3 build in `.output/edge-
 
 ## Documentation
 
+- [Agent guide](AGENTS.md) — start-here read order, working loop, and hard rules for picking up work
 - [Mission & core goals](docs/mission.md) — why this exists, what we're aiming for, and deliberate boundaries
 - [Roadmap](docs/roadmap.md) — Now / Next / Later
 - [G1 — Apply to jobs with minimal user intervention](docs/goals/G1.md) — user journey, requirements, and derived stories

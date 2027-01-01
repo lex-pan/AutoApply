@@ -2,7 +2,7 @@
 
 One user story per file, named `G<n>-NNN-descriptive-slug.md` — for example `G1-001-profile-management.md`:
 
-- `G<n>` is the stable core goal code from [mission.md](../mission.md) (`G1`, `G2`, `G3`).
+- `G<n>` is the stable core goal code from [mission.md](../mission.md) (`G1`, `G2`, `G3`, `G4`).
 - `NNN` is a zero-padded sequence within that goal (`001`, `002`, …).
 - The slug describes the slice and can be refined as the story evolves; the ID stays fixed.
 

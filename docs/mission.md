@@ -10,11 +10,12 @@ Job seekers who apply regularly to positions across multiple employers and appli
 
 ## Core goals
 
-Each goal has a stable code (`G1`, `G2`, `G3`) used to tag stories in `docs/stories/`, so a story stays tied to its goal even if the wording or its title changes.
+Each goal has a stable code (`G1`, `G2`, `G3`, `G4`) used to tag stories in `docs/stories/`, so a story stays tied to its goal even if the wording or its title changes.
 
 - **G1 — Apply to jobs with minimal user intervention.** Automate as much of the application flow as possible: reuse saved profile information and documents, fill standard fields deterministically, and bring AI into the loop for custom questions, cover-letter tailoring, and any step where deterministic logic falls short.
 - **G2 — Maintain a clear record of applications.** Track submitted applications, their statuses, and their details and history.
 - **G3 — Aggregate jobs in one platform.** Far-future aspiration, not planned work; the code is reserved so future decisions can refer to it.
+- **G4 — Privacy-preserving local operation.** Support a local-first path that reduces data exposure: local AI models for faster, zero-retention assistance, and OS-backed protection for stored secrets and local data through an optional desktop companion — including future credential/password handling. A desktop app paired with the browser extension is a possible future addition, not current scope.
 
 ## Principles
 
