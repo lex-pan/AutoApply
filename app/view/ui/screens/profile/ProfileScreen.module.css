@@ -1,0 +1,17 @@
+.notice {
+  margin: 0 0 var(--gap);
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.section {
+  scroll-margin-top: 84px;
+}
+
+.section:first-child > div:first-child {
+  margin-top: 0;
+}

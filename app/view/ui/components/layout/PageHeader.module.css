@@ -1,0 +1,43 @@
+.pageHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: var(--gap);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.8em 0 var(--gap);
+}
+
+.groupTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.groupActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:global(body[data-theme='editorial']) .pageHead {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 14px;
+}
+
+:global(body[data-theme='dashboard']) .pageTitle {
+  font-size: 15px;
+  font-weight: 700;
+}

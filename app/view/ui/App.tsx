@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ProfileScreen } from './ProfileScreen';
-import { SettingsScreen } from './SettingsScreen';
+import { ProfileScreen } from './screens/profile/ProfileScreen';
+import { SettingsScreen } from './screens/settings/SettingsScreen';
 
 type Page = 'profile' | 'settings';
 
